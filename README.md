@@ -14,24 +14,29 @@ registrations).
 
 ## Repository Contents
 
+- [`PETITION.md`](./PETITION.md) — single source of truth for the draft Petition for Rulemaking and alternative Request for Declaratory Ruling
+- [`Petition_for_Rulemaking.pdf`](./Petition_for_Rulemaking.pdf) — generated 47 C.F.R. § 1.49-compliant filing PDF (built via `python3 build_pdf.py`)
+- [`STRATEGIC_ANALYSIS.md`](./STRATEGIC_ANALYSIS.md) — legal and technical strategy memorandum, precedent matrix, and risk analysis
+- [`build_pdf.py`](./build_pdf.py) — WeasyPrint 70.0 PDF builder with page-bottom footnotes, landscape table support, and live TOC page numbers
+- [`build_html.py`](./build_html.py) — GitHub Pages HTML builder outputting `site/index.html`
 - [`AGENTS.md`](./AGENTS.md) — persona, research standards, redmark-for-review workflow, and filing specifics
 - [`RESEARCH.md`](./RESEARCH.md) — ECFS research workflow using `Reid-n0rc/fcc-ecfs-mcp`
 - [`FORMATTING.md`](./FORMATTING.md) — 47 C.F.R. § 1.49 formatting and citation rules
 - [`CLAUDE.md`](./CLAUDE.md) — loads `AGENTS.md` automatically
 - [`.mcp.json`](./.mcp.json) — local `fcc-ecfs-mcp` configuration
 - [`.github/workflows/`](./.github/workflows/) — automated `build-pdf.yml` and GitHub Pages `pages.yml`
-- [`sources/`](./sources/) — primary-source FCC orders and technical standards
+- [`sources/`](./sources/) — primary-source FCC orders, ECFS filings, and technical standards, indexed in [`sources/README.md`](./sources/README.md)
 
-## Status (Work-in-Progress Checkpoint)
-
-**Saved before session restart:**
+## Status
 
 1. **Completed:**
-   - Created and renamed public GitHub repository [`Reid-n0rc/fcc-digital-station-id-petition`](https://github.com/Reid-n0rc/fcc-digital-station-id-petition).
-   - Initialized repo with kit files (`AGENTS.md`, `CLAUDE.md`, `FORMATTING.md`, `RESEARCH.md`, `LICENSE`, `.gitignore`, `.mcp.json`) and GitHub Actions workflows (`build-pdf.yml`, `pages.yml`).
-   - Queried ECFS via `fcc-ecfs-mcp` (found `RM-11826` / Dukish `id=1020726398395` & `DA-19-1054` `id=1021265366970`; `RM-11831` / Kolarik `id=100918881206`; `RM-11347` / Zook `id=5513677869`; `INBOX-1.401` UtahDRN `id=107153032718309`; `RM-11699` `id=6017448744`).
-   - Downloaded primary FCC order PDFs into `sources/`: `DA-07-3069`, `DA-09-2564`, `DA-10-879`, `DA-12-795`, `DA-19-1054`, and `FCC-23-93`.
-2. **Next Steps on Resume:**
-   - Read and verify the downloaded PDFs in `sources/`, plus fetch/verify `RM-11831` (Kolarik), `RM-11347` (Zook), `INBOX-1.401` UtahDRN (`107153032718309`), current eCFR text, and ETSI/TIA/NXDN/M17/FreeDV/ALE specs; populate `sources/README.md`.
-   - Draft `STRATEGIC_ANALYSIS.md` and `PETITION.md` (with § 97.119 redlines, broad multi-mode digital-code & control-burst scope, and repeater coordination / LBT explanation).
-   - Adapt `build_pdf.py` (WeasyPrint 70.0) and `build_html.py` from `fcc-special-event-call-sign-petition`, verify § 1.49 layout/links/numbering, push to `main`, and verify GitHub Pages deployment.
+   - Verified current Title 47 eCFR rule text (`up_to_date_as_of: 2026-12-09`) for 47 C.F.R. §§ 1.2, 1.49, 1.401, 1.405, 1.407, 97.1, 97.3, 97.101, 97.113, 97.119, 97.205, 97.215, 97.305, 97.307, and 97.309.
+   - Retrieved and verified primary FCC orders, ECFS filings, ETSI DMR specifications (`TS 102 361-1`, `-2`, `-4`), and WSJT-X FT4/FT8 protocol documentation in [`sources/`](./sources/), indexed in [`sources/README.md`](./sources/README.md).
+   - Drafted [`STRATEGIC_ANALYSIS.md`](./STRATEGIC_ANALYSIS.md) and [`PETITION.md`](./PETITION.md) with proposed redlined text for 47 C.F.R. § 97.119(a), (b)(3), and (h).
+   - Adapted [`build_pdf.py`](./build_pdf.py) and [`build_html.py`](./build_html.py) and verified `Petition_for_Rulemaking.pdf` against 47 C.F.R. § 1.49 dimensions, ≥12-pt font size, clickable footnotes/URIs, live TOC slugs, and sequential paragraph/footnote numbering.
+2. **Remaining Pre-Filing Verification (for Petitioner Review):**
+   - Fill in `[Date to be added prior to filing]` in [`PETITION.md`](./PETITION.md) (signature block and verification) on the filing date.
+   - Re-run ECFS searches for `RM-11831`, `WT Docket No. 16-239`, `GN Docket No. 25-133`, and `INBOX-1.401` immediately prior to filing to confirm no intervening Commission order or public notice has issued.
+   - Optionally obtain and archive primary PDFs for paywalled TIA-102 (`TIA-102.AABF`) and NXDN (`NXDN TS 1-A`) specifications if physical copies are desired in `sources/`.
+   - Confirm whether proposed § 97.119(h)(3) should leave the controller log-retention period ("a reasonable period") open for NPRM comment or specify a concrete period (e.g., 30 days).
+   - Review all changes, approve a clean commit/push to `main` (triggering GitHub Actions PDF/Pages workflows), and have qualified communications counsel review before filing with the FCC.
