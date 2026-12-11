@@ -4,17 +4,16 @@
 > filings. Nothing here should be filed with the FCC, relied upon, or treated as correct
 > until reviewed by a licensed attorney qualified in FCC/communications law.
 
-Draft Petition for Rulemaking (47 C.F.R. § 1.401) and alternative Request for Declaratory
-Ruling (47 C.F.R. § 1.2) seeking to modernize 47 C.F.R. § 97.119 across amateur digital
+Draft Petition for Rulemaking (47 C.F.R. § 1.401) seeking to modernize 47 C.F.R. § 97.119 across amateur digital
 voice and data modes—aligning § 97.119(b)(3) with published digital codes under
-§ 97.309(a)(4) and accommodating brief (<100 ms) machine-to-machine control, registration,
+§ 97.309(a)(4) and accommodating brief machine-to-machine control, registration,
 affiliation, and link-establishment bursts (such as amateur trunked radio systems,
 conventional repeater wake-up/polling, HF ALE/ARQ link handshakes, and digital roaming
 registrations).
 
 ## Repository Contents
 
-- [`PETITION.md`](./PETITION.md) — single source of truth for the draft Petition for Rulemaking and alternative Request for Declaratory Ruling
+- [`PETITION.md`](./PETITION.md) — single source of truth for the draft Petition for Rulemaking
 - [`Petition_for_Rulemaking.pdf`](./Petition_for_Rulemaking.pdf) — generated 47 C.F.R. § 1.49-compliant filing PDF (built via `python3 build_pdf.py`)
 - [`STRATEGIC_ANALYSIS.md`](./STRATEGIC_ANALYSIS.md) — legal and technical strategy memorandum, precedent matrix, and risk analysis
 - [`build_pdf.py`](./build_pdf.py) — WeasyPrint 70.0 PDF builder with page-bottom footnotes, landscape table support, and live TOC page numbers
@@ -30,7 +29,7 @@ registrations).
 ## Status
 
 1. **Completed:**
-   - Verified current Title 47 eCFR rule text (`up_to_date_as_of: 2026-12-09`) for 47 C.F.R. §§ 1.2, 1.49, 1.401, 1.405, 1.407, 97.1, 97.3, 97.101, 97.113, 97.119, 97.205, 97.215, 97.305, 97.307, and 97.309.
+   - Verified current Title 47 eCFR rule text (`up_to_date_as_of: 2026-12-09`) for 47 C.F.R. §§ 1.49, 1.401, 1.405, 1.407, 97.1, 97.3, 97.101, 97.113, 97.119, 97.205, 97.215, 97.305, 97.307, and 97.309.
    - Retrieved and verified primary FCC orders, ECFS filings, ETSI DMR specifications (`TS 102 361-1`, `-2`, `-4`), and WSJT-X FT4/FT8 protocol documentation in [`sources/`](./sources/), indexed in [`sources/README.md`](./sources/README.md).
    - Drafted [`STRATEGIC_ANALYSIS.md`](./STRATEGIC_ANALYSIS.md) and [`PETITION.md`](./PETITION.md) with proposed redlined text for 47 C.F.R. § 97.119(a), (b)(3), and (h).
    - Adapted [`build_pdf.py`](./build_pdf.py) and [`build_html.py`](./build_html.py) and verified `Petition_for_Rulemaking.pdf` against 47 C.F.R. § 1.49 dimensions, ≥12-pt font size, clickable footnotes/URIs, live TOC slugs, and sequential paragraph/footnote numbering.

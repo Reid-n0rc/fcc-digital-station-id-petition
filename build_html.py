@@ -68,7 +68,7 @@ body = (
 
 title = "Digital Station Identification Petition"
 description = (
-    "Petition for Rulemaking and alternative Request for Declaratory Ruling asking the FCC "
+    "Petition for Rulemaking asking the FCC "
     "to modernize 47 C.F.R. § 97.119 for digital modes and brief control signaling."
 )
 
