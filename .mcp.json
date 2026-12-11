@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fcc-ecfs": {
+      "command": "node",
+      "args": ["/Users/reidcrowe/Documents/GitHub/fcc-ecfs-mcp/dist/index.js"]
+    }
+  }
+}
